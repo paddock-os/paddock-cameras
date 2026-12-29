@@ -924,10 +924,16 @@ local function loadConfig()
       end
     elseif sec.name:match('^RULE_%d+$') then
       local pit = kv.IN_PIT
+      local inPit
+      if pit == '1' then
+        inPit = true
+      elseif pit == '0' then
+        inPit = false
+      end
       rules[#rules + 1] = {
         order    = tonumber(sec.name:match('%d+')),
         name     = kv.NAME,
-        inPit    = (pit == '1' and true) or (pit == '0' and false) or nil,
+        inPit    = inPit,
         brakeMin = iniNum(kv.BRAKE_MIN), gasMin = iniNum(kv.GAS_MIN),
         speedMin = iniNum(kv.SPEED_MIN), speedMax = iniNum(kv.SPEED_MAX),
         steerMin = iniNum(kv.STEER_MIN), steerMax = iniNum(kv.STEER_MAX),
