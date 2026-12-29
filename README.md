@@ -132,6 +132,11 @@ when the Stream director is evaluating it too. Put its tunables in `PARAMS`
 have the director cut to it, add it to a rule's pool — in the editor, or in
 `DIRECTOR`.
 
+## Contributing
+
+See [Your first Paddock Cameras change](CONTRIBUTING.md) for a setup check,
+manual tests by change type and what to include in a pull request.
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
